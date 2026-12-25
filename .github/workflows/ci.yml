@@ -25,3 +25,17 @@ jobs:
       - run: cargo build --release -p dv300-link --locked --target riscv32imac-unknown-none-elf
       - run: pip install "cryptography>=44"
       - run: python3 tools/kat.py
+
+  # Only that it builds for the ESP32-S3. Running it needs a board.
+  firmware:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: esp-rs/xtensa-toolchain@v1.7.0
+        with:
+          buildtargets: esp32s3
+          ldproxy: false
+      - run: cargo build --release --locked

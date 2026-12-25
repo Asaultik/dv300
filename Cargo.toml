@@ -2,6 +2,7 @@
 [workspace]
 resolver = "2"
 members = ["dv300-vault", "dv300-link", "dv300-client", "dv300-cli"]
+exclude = ["fw"]
 
 # Argon2 at full cost is painfully slow without optimisation.
 [profile.dev.package."*"]
