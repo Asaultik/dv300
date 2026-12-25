@@ -7,6 +7,8 @@ description = "The phone or PC side of a DV300: turns a PIN into keys, seals the
 
 [dependencies]
 dv300-vault = { path = "../dv300-vault" }
+dv300-link = { path = "../dv300-link" }
+getrandom = "0.3"
 argon2 = { version = "0.5", features = ["zeroize"] }
 chacha20poly1305 = { version = "0.10", default-features = false }
 unicode-normalization = "0.1"

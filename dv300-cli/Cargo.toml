@@ -1,0 +1,23 @@
+[package]
+name = "dv300-cli"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Set up a DV300, check on it, and decrypt age backups with the key it holds. Also a fake box to practise on."
+default-run = "dv300"
+
+[[bin]]
+name = "dv300"
+path = "src/main.rs"
+
+[dependencies]
+dv300-vault = { path = "../dv300-vault" }
+dv300-link = { path = "../dv300-link" }
+dv300-client = { path = "../dv300-client" }
+# No default features: that leaves out keys that aren't quantum resistant.
+age = { version = "0.13", default-features = false }
+getrandom = "0.3"
+lexopt = "0.3"
+rpassword = "8"
+rustix = { version = "1", features = ["process"] }
+zeroize = "1.8"

@@ -5,6 +5,8 @@
 
 #![forbid(unsafe_code)]
 
+pub mod connection;
+
 use argon2::{Algorithm, Argon2, Block, Params, Version};
 use chacha20poly1305::aead::AeadInPlace;
 use chacha20poly1305::{ChaCha20Poly1305, Key, KeyInit, Nonce, Tag};

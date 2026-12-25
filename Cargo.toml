@@ -1,7 +1,7 @@
 # Everything that runs on a PC. The firmware gets its own directory and target.
 [workspace]
 resolver = "2"
-members = ["dv300-vault", "dv300-client"]
+members = ["dv300-vault", "dv300-link", "dv300-client", "dv300-cli"]
 
 # Argon2 at full cost is painfully slow without optimisation.
 [profile.dev.package."*"]
