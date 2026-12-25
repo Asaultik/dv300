@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: riscv32imc-unknown-none-elf
+          components: clippy, rustfmt
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      # Stock Rust has no ESP32 (Xtensa) target. This only shows that the
+      # vault needs no std and no allocator.
+      - run: cargo build --release -p dv300-vault --locked --target riscv32imc-unknown-none-elf
+      - run: pip install "cryptography>=44"
+      - run: python3 tools/kat.py

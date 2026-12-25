@@ -1,0 +1,13 @@
+[package]
+name = "dv300-vault"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "What the DV300 box keeps in RAM: a PIN-encrypted key it cannot open itself, an attempt counter, rotation and wipe."
+
+[dependencies]
+chacha20poly1305 = { version = "0.10", default-features = false }
+hkdf = "0.12"
+sha2 = { version = "0.10", default-features = false }
+subtle = { version = "2.6", default-features = false }
+zeroize = { version = "1.8", default-features = false, features = ["derive"] }

@@ -1,0 +1,13 @@
+[package]
+name = "dv300-client"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "The phone or PC side of a DV300: turns a PIN into keys, seals the private key for the box and opens it again."
+
+[dependencies]
+dv300-vault = { path = "../dv300-vault" }
+argon2 = { version = "0.5", features = ["zeroize"] }
+chacha20poly1305 = { version = "0.10", default-features = false }
+unicode-normalization = "0.1"
+zeroize = { version = "1.8", features = ["derive"] }
