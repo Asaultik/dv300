@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 dv300-vault = { path = "../dv300-vault" }
 dv300-link = { path = "../dv300-link" }
+dv300-sense = { path = "../dv300-sense" }
 
 esp-hal = { version = "1.3", features = ["esp32s3", "unstable"] }
 esp-rtos = { version = "0.5", features = ["esp32s3", "esp-radio", "embassy"] }
@@ -21,6 +22,7 @@ embassy-executor = "0.10"
 embassy-futures = "0.1"
 embassy-net = { version = "0.9", features = ["medium-ethernet", "tcp", "udp"] }
 embassy-time = "0.5"
+embedded-hal-bus = "0.3"
 embedded-io-async = "0.7"
 edge-dhcp = "0.8"
 edge-nal = "0.7"

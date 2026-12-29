@@ -1,5 +1,6 @@
 //! The box's own hotspot, and the server behind it.
 
+use core::cell::RefCell;
 use core::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
 
 use dv300_link::server::Session;
@@ -32,7 +33,7 @@ const SILENCE: Duration = Duration::from_secs(60);
 
 /// Open the hotspot and serve until cancelled. The caller resets the chip
 /// afterwards, which is what turns the radio off again for certain.
-pub async fn run(spawner: Spawner, wifi: WIFI<'static>, vault: &mut Vault) {
+pub async fn run(spawner: Spawner, wifi: WIFI<'static>, vault: &RefCell<&mut Vault>) {
     let password = PASSWORD.try_into().expect("fits");
     let ap = AccessPointConfig::default()
         .with_ssid(SSID.try_into().expect("fits"))
@@ -77,11 +78,11 @@ pub async fn run(spawner: Spawner, wifi: WIFI<'static>, vault: &mut Vault) {
         // Let the goodbye go out.
         Timer::after(Duration::from_millis(100)).await;
         socket.abort();
-        println!("phone gone; {}", crate::describe(vault));
+        println!("phone gone; {}", crate::describe(&vault.borrow()));
     }
 }
 
-async fn serve(socket: &mut TcpSocket<'_>, vault: &mut Vault, trng: &Trng) -> Result<(), ()> {
+async fn serve(socket: &mut TcpSocket<'_>, vault: &RefCell<&mut Vault>, trng: &Trng) -> Result<(), ()> {
     let mut session = Session::new();
     let mut buf = [0; MAX_FRAME];
     loop {
@@ -89,7 +90,7 @@ async fn serve(socket: &mut TcpSocket<'_>, vault: &mut Vault, trng: &Trng) -> Re
         socket.read_exact(&mut len).await.map_err(drop)?;
         let frame = buf.get_mut(..u16::from_be_bytes(len) as usize).ok_or(())?;
         socket.read_exact(frame).await.map_err(drop)?;
-        let reply = session.handle(vault, frame, &mut |out| trng.read(out)).map_err(drop)?;
+        let reply = session.handle(&mut vault.borrow_mut(), frame, &mut |out| trng.read(out)).map_err(drop)?;
         let len = u16::try_from(reply.len()).map_err(drop)?;
         socket.write_all(&len.to_be_bytes()).await.map_err(drop)?;
         socket.write_all(&reply).await.map_err(drop)?;
